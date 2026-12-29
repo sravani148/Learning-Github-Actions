@@ -6,17 +6,19 @@ jobs:
     name: Test-Git-Checkout-Job
     runs-on: ubuntu-latest
     steps:
-      - name: checking current path and files
-        run: |
-          ls -lrt
-          pwd
-          hostname
-      - name: checkout Git
+      - name: step1 - checkout Git
         uses: actions/checkout@v7
-      - name: checking current path and files
+      - name: step2 - checking current path and files
         run: |
-          ls -lrt
-          pwd
+          echo 'pwd' >> myartifact.txt
           hostname
+      - name: step3 - upload single file
+        uses: actions/upload-artifact@v7
+        with:
+          name: single file
+          path: ./myartifact.txt
+          
+        
+          
       
     
