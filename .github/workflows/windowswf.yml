@@ -1,0 +1,39 @@
+name: My-First-Workflow
+on: push
+jobs:
+  job1:
+    name: JOB1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Running single command in JOB1
+        run: |
+          echo "Hi This is my first job"
+          sleep 10
+  job2:
+    name: JOB2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checking Hostname and Runner
+        run: hostname
+      - name: Running Multiple commands
+        run: |
+          echo "Hi from Sravani"
+          echo "current time is date"
+  job3:
+    name: JOB3
+    needs: job1
+    runs-on: windows-latest
+    steps:
+      - name: Running single dependency
+        run: sleep 10
+      - name: checking Runner info
+        shell: pwsh
+        run: get-computerinfo
+  job4:
+    name: JOB4
+    needs: [ job1, job2, job3 ]
+    runs-on: macos-latest
+    steps:
+      - name: checking Runner info
+        run: sw_vers
+        
