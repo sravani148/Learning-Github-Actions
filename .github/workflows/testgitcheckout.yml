@@ -8,14 +8,14 @@ jobs:
     steps:
       - name: checking current path and files
         run: |
-          ls
+          ls -lrt
           pwd
           hostname
       - name: checkout Git
         uses: actions/checkout@v7
       - name: checking current path and files
         run: |
-          ls
+          ls -lrt
           pwd
           hostname
       
