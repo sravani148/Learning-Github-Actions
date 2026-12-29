@@ -9,4 +9,18 @@ jobs:
         run: echo "Hi This is my first job"
       - name: Checking OS release for Github Hosted Runnner
         run: cat /etc/os-release
+      - name: Calling Sleep
+        run: sleep 20
+  job2:
+    name: JOB2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checking Hostname and Runner
+        run: hostname
+      - name: Running Multiple commands
+        run: |
+          echo "Hi from Sravani"
+          echo "current time is date"
+          
+   
       
