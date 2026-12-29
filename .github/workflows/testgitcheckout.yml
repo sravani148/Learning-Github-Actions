@@ -36,7 +36,7 @@ jobs:
         with:
           name: multiple paths
           path: |
-            ./myartifact.txt
+            ./multiple_artifact.txt
             artifacts/
             !**/hostname.txt
         
