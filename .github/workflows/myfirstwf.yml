@@ -1,2 +1,12 @@
-name: MyFirstWorkflow
+name: My-First-Workflow
 on: push
+jobs:
+  job1:
+    name: JOB1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Running single command in JOB1
+        run: echo "Hi This is my first job"
+      - name: Checking OS release for Github Hosted Runnner
+        run: cat /etc/os-release
+      
