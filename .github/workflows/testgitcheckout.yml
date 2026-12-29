@@ -1,0 +1,22 @@
+name: Testing-Checkout-Path
+on: 
+  workflow_dispatch:
+jobs:
+  job1:
+    name: Test-Git-Checkout-Job
+    runs-on: ubuntu-latest
+    steps:
+      - name: checking current path and files
+        run: |
+          ls
+          pwd
+          hostname
+      - name: checkout Git
+        uses: actions/checkout@v7
+      - name: checking current path and files
+        run: |
+          ls
+          pwd
+          hostname
+      
+    
