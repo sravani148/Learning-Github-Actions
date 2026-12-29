@@ -34,7 +34,7 @@ jobs:
       - name: step5 - upload multiple directory with exclusions
         uses: actions/upload-artifact@v7
         with:
-          name: multiple paths
+          name: multiple paths with exclusion
           path: |
             ./multiple_artifact.txt
             artifacts/
