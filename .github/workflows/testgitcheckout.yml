@@ -11,13 +11,33 @@ jobs:
       - name: step2 - checking current path and files
         run: |
           echo `pwd` >> myartifact.txt
-          hostname
+          echo `hostname` >> artifacts/hostname.txt
+          echo `ls -lrt` >> artifacts/list.txt
       - name: step3 - upload single file
         uses: actions/upload-artifact@v7
         with:
           name: single file
           path: ./myartifact.txt
-          
+      - name: step4 - upload from directory
+        uses: actions/upload-artifact@v7
+        with:
+          name: download file
+          path: artifacts/
+      - name: step5 - upload multiple directory
+        uses: actions/upload-artifact@v7
+        with:
+          name: multiple paths
+          path: |
+            ./myartifact.txt
+            artifacts/
+      - name: step5 - upload multiple directory with exclusions
+        uses: actions/upload-artifact@v7
+        with:
+          name: multiple paths
+          path: |
+            ./myartifact.txt
+            artifacts/
+            !**/hostname.txt
         
           
       
