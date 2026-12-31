@@ -63,7 +63,8 @@ jobs:
         run: |
           echo "SINGLE FILE PATH"
           pwd
-          ls -ltr single-dir         
+          ls -ltr single-dir
+          cat myartifact.txt
       - name: step4 - upload directory
         uses: actions/download-artifact@v7
         with:
@@ -71,9 +72,10 @@ jobs:
           path: multiple-dir
       - name: step5 - current working directory
         run: |          
-          echo "SINGLE FILE PATH"
+          echo "Directory PATH"
           pwd
           ls -ltr multiple-dir
+          cat list.txt
         
       
     
