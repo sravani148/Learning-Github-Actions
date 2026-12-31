@@ -27,6 +27,6 @@ jobs:
         run: |
            echo " [INFO] Event - ${{ github.event_name }} from ${{ github.ref_name }} BRANCH"
            echo " [INFO] Triggered by ${{ github.actor }} "
-           echo " [INFO] Currently running on $ {{ runner.os }}."
+           echo " [INFO] Currently running on ${{ runner.os }}."
            echo " [INFO] JOB Id - ${{ job.check_run_id }}"
            
