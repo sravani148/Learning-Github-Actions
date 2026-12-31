@@ -18,7 +18,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: single file
-          path: ./myartifact.txt
+          path: ./
       # - name: step4 - upload from directory
       #   uses: actions/upload-artifact@v7
       #   with:
@@ -58,6 +58,16 @@ jobs:
           pwd
           ls -ltr
           cat ./myartifact.txt
-          
+      - name: step4 - upload directory
+        uses: actions/downloadartifact@v7
+        with:
+          name: Directory
+          path: ./artifacts
+      - name: step5 - current working directory
+        run: |
+          pwd
+          ls -ltr
+          cat ./myartifact.txt
+        
       
     
