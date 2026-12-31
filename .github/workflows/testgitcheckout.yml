@@ -48,22 +48,26 @@ jobs:
         run: |
           pwd
           ls -ltr
+          mkdir -p single-dir
+          mkdir -p multiple-dir
       - name: step2 - upload single file
         uses: actions/download-artifact@v7
         with:
           name: single file
-          path: ./myartifact.txt
+          path: single-dir
       - name: step3 - current working directory
         run: |
+          echo "SINGLE FILE PATH"
           pwd
           ls -ltr          
       - name: step4 - upload directory
         uses: actions/download-artifact@v7
         with:
           name: artifacts
-          path: ./artifacts
+          path: multiple-dir
       - name: step5 - current working directory
-        run: |
+        run: |          
+          echo "SINGLE FILE PATH"
           pwd
           ls -ltr
         
