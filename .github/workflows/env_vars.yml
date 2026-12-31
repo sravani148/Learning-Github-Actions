@@ -11,9 +11,12 @@ env:
 jobs:
   JOB1:
     runs-on: ubuntu-latest
-    name: Retrieving env from workflow - JOB
+    name: Env vars
     steps:
       - name: env step
         run: 
           echo "ENVIRONMENT VAR FROM WF - $APP_NAME & $APP_ENV"
+      - name: secret step
+        run:
+          echo "[INFO] SECRET RETRIEVAL - ${{ secrets.APP_PASSWORD }}"
       
