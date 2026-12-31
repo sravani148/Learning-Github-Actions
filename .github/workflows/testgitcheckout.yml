@@ -22,7 +22,7 @@ jobs:
       - name: step4 - upload from directory
         uses: actions/upload-artifact@v7
         with:
-          name: download file
+          name: artifacts
           path: artifacts/
       # - name: step5 - upload multiple directory
       #   uses: actions/upload-artifact@v7
