@@ -11,12 +11,22 @@ env:
 jobs:
   JOB1:
     runs-on: ubuntu-latest
-    name: Env vars
+    name: ENV vars
     steps:
-      - name: env step
+      - name: Ref environment vars
         run: 
           echo "ENVIRONMENT VAR FROM WF - $APP_NAME & $APP_ENV"
       - name: secret step
         run:
           echo "[INFO] SECRET RETRIEVAL - ${{ secrets.APP_PASSWORD }}"
-      
+  JOB2:
+    runs-on: ubuntu-latest
+    name: CONTEXT vars
+    steps:
+      - name: Ref context vars
+        run:
+           echo " [INFO] Event - ${{ github.event_name }} from ${{ github.ref_name }} BRANCH"
+           echo " [INFO] Triggered by ${{ github.actor }} "
+           echo " [INFO] Currently running on $ {{ runner.os }}."
+           echo " [INFO] JOB Id - ${{ job.check_run_id }}"
+           
