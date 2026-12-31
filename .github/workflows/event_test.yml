@@ -17,5 +17,9 @@ jobs:
       - name: Testing
         run: |
           echo "HI this is DEV branch"
-          exit 1
-          
+  JOB2:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Testing
+          run: |
+            exit 1
