@@ -57,7 +57,7 @@ jobs:
         run: |
           pwd
           ls -ltr
-          cat myartifact.txt
+          cat ./myartifact.txt
           
       
     
