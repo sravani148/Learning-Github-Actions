@@ -60,7 +60,7 @@ jobs:
       - name: step4 - upload directory
         uses: actions/download-artifact@v7
         with:
-          name: Directory
+          name: artifacts
           path: ./artifacts
       - name: step5 - current working directory
         run: |
