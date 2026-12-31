@@ -24,7 +24,7 @@ jobs:
     name: CONTEXT vars
     steps:
       - name: Ref context vars
-        run:
+        run: |
            echo " [INFO] Event - ${{ github.event_name }} from ${{ github.ref_name }} BRANCH"
            echo " [INFO] Triggered by ${{ github.actor }} "
            echo " [INFO] Currently running on $ {{ runner.os }}."
