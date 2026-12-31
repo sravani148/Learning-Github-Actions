@@ -48,6 +48,10 @@ jobs:
         run: |
           pwd
           ls -ltr
+      - name: step2 - CREATE directory
+        run: |
+          pwd
+          ls -ltr
           mkdir -p single-dir
           mkdir -p multiple-dir
       - name: step2 - upload single file
@@ -59,7 +63,7 @@ jobs:
         run: |
           echo "SINGLE FILE PATH"
           pwd
-          ls -ltr          
+          ls -ltr single-dir         
       - name: step4 - upload directory
         uses: actions/download-artifact@v7
         with:
@@ -69,7 +73,7 @@ jobs:
         run: |          
           echo "SINGLE FILE PATH"
           pwd
-          ls -ltr
+          ls -ltr multiple-dir
         
       
     
