@@ -2,8 +2,8 @@ name: Testing-Checkout-Path
 on: 
   workflow_dispatch:
 jobs:
-  job1:
-    name: Test-Git-Checkout-Job
+  JOB1:
+    name: Test-Git-Checkout-Job & upload artifacts
     runs-on: ubuntu-latest
     steps:
       - name: step1 - checkout Git
@@ -19,27 +19,35 @@ jobs:
         with:
           name: single file
           path: ./myartifact.txt
-      - name: step4 - upload from directory
-        uses: actions/upload-artifact@v7
+      # - name: step4 - upload from directory
+      #   uses: actions/upload-artifact@v7
+      #   with:
+      #     name: download file
+      #     path: artifacts/
+      # - name: step5 - upload multiple directory
+      #   uses: actions/upload-artifact@v7
+      #   with:
+      #     name: multiple paths
+      #     path: |
+      #       ./myartifact.txt
+      #       artifacts/
+      # - name: step5 - upload multiple directory with exclusions
+      #   uses: actions/upload-artifact@v7
+      #   with:
+      #     name: multiple paths with exclusion
+      #     path: |
+      #       ./multiple_artifact.txt
+      #       artifacts/
+      #       !**/hostname.txt
+  JOB2:
+    name: Download artifacts
+    runs-on: ubuntu-latest
+    steps: 
+      - name: step3 - upload single file
+        uses: actions/download-artifact@v7
         with:
-          name: download file
-          path: artifacts/
-      - name: step5 - upload multiple directory
-        uses: actions/upload-artifact@v7
-        with:
-          name: multiple paths
-          path: |
-            ./myartifact.txt
-            artifacts/
-      - name: step5 - upload multiple directory with exclusions
-        uses: actions/upload-artifact@v7
-        with:
-          name: multiple paths with exclusion
-          path: |
-            ./multiple_artifact.txt
-            artifacts/
-            !**/hostname.txt
-        
+          name: single file
+          path: ./myartifact.txt
           
       
     
