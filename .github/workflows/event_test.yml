@@ -3,7 +3,8 @@ name: Testing different Events
 on:
   push:
     branches:
-      - dev
+      - test_pr_disabled
+      - main
   pull_request:
     branches:
       - main
@@ -16,4 +17,5 @@ jobs:
       - name: Testing
         run: |
           echo "HI this is DEV branch"
+          exit 1
           
