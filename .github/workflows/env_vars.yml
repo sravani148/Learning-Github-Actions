@@ -1,0 +1,19 @@
+name: Environment Vars
+
+on:
+  push:
+    branches:
+      - environment_test
+env:
+  APP_NAME: SMART
+  APP_ENV: Dev
+
+jobs:
+  JOB1:
+    runs-on: ubuntu-latest
+    name: Retrieving env from workflow - JOB
+    steps:
+      - name: env step
+        run: 
+          echo "ENVIRONMENT VAR FROM WF - $APP_NAME & $APP_ENV"
+      
