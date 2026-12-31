@@ -56,8 +56,7 @@ jobs:
       - name: step3 - current working directory
         run: |
           pwd
-          ls -ltr
-          cat ./myartifact.txt
+          ls -ltr          
       - name: step4 - upload directory
         uses: actions/download-artifact@v7
         with:
