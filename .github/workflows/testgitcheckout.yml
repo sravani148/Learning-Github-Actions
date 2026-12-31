@@ -75,7 +75,7 @@ jobs:
           echo "Directory PATH"
           pwd
           ls -ltr multiple-dir
-          cat list.txt
+          cat ./multiple-dir/list.txt
         
       
     
