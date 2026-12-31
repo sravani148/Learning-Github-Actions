@@ -64,7 +64,7 @@ jobs:
           echo "SINGLE FILE PATH"
           pwd
           ls -ltr single-dir
-          cat myartifact.txt
+          cat ./single-dir/myartifact.txt
       - name: step4 - upload directory
         uses: actions/download-artifact@v7
         with:
