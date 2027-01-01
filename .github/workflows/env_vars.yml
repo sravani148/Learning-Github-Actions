@@ -35,7 +35,7 @@ jobs:
     steps:
       - name: Ref Env vars from STG
         run: |
-          echo "[INFO] Username - ${{ vars.USER }}, Host - {{ vars.HOST }} & secret - ${{ secrets.PASSWORD }}"
+          echo "[INFO] Username - ${{ vars.USER }}, Host - ${{ vars.HOST }} & secret - ${{ secrets.PASSWORD }}"
     environment:
       name: STG    
   JOB4:
