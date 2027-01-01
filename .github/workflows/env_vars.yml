@@ -1,0 +1,51 @@
+name: Environment Vars
+
+on:
+  push:
+    branches:
+      - environment_test
+      - main
+  workflow_dispatch: 
+env:
+  APP_NAME: SMART
+  APP_ENV: Dev
+
+jobs:
+  JOB1:
+    runs-on: ubuntu-latest
+    name: ENV vars
+    steps:
+      - name: Ref environment vars
+        run: 
+          echo "ENVIRONMENT VAR FROM WF - $APP_NAME & $APP_ENV"
+      - name: secret step
+        run:
+          echo "[INFO] SECRET RETRIEVAL - ${{ secrets.APP_PASSWORD }}"
+  JOB2:
+    runs-on: ubuntu-latest
+    name: CONTEXT vars
+    steps:
+      - name: Ref context vars
+        run: |
+           echo " [INFO] Event - ${{ github.event_name }} from ${{ github.ref_name }} BRANCH"
+           echo " [INFO] Triggered by ${{ github.actor }} "
+           echo " [INFO] Currently running on ${{ runner.os }}."
+           echo " [INFO] JOB Id - ${{ job.check_run_id }}"
+  JOB3:
+    name: ENV VARS FROM STG
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ref Env vars from STG
+        run: |
+          echo "[INFO] Username - ${{ vars.USER }}, Host - ${{ vars.HOST }} & secret - ${{ secrets.PASSWORD }}"
+    environment:
+      name: STG    
+  JOB4:
+    name: ENV VARS FROM PROD
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ref Env vars from PROD
+        run: |
+          echo "[INFO] Username - ${{ vars.USER }}, Host - ${{ vars.HOST }} & secret - ${{ secrets.PASSWORD }}"
+    environment:
+      name: PROD    
