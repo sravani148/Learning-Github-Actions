@@ -5,6 +5,7 @@ on:
     branches:
       - environment_test
       - main
+  workflow_dispatch: 
 env:
   APP_NAME: SMART
   APP_ENV: Dev
