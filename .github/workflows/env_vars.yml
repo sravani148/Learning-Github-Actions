@@ -45,6 +45,6 @@ jobs:
     steps:
       - name: Ref Env vars from PROD
         run: |
-          echo "[INFO] Username - ${{ vars.USER }}, Host - {{ vars.HOST }} & secret - ${{ secrets.PASSWORD }}"
+          echo "[INFO] Username - ${{ vars.USER }}, Host - ${{ vars.HOST }} & secret - ${{ secrets.PASSWORD }}"
     environment:
       name: PROD    
