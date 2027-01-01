@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - environment_test
+      - main
 env:
   APP_NAME: SMART
   APP_ENV: Dev
