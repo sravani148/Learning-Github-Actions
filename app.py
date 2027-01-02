@@ -1,38 +1,39 @@
-import pytest
-from app import app
+from flask import Flask, jsonify, request
+import os
 
-@pytest.fixture
-def client():
-    app.testing = True
-    with app.test_client() as client:
-        yield client
+app = Flask(__name__)
 
-def test_home(client):
-    """Test the home endpoint"""
-    response = client.get("/")
-    assert response.status_code == 200
-    assert b"Welcome to Task Manager API" in response.data
+# In-memory storage (for demo)
+tasks = [
+    {"id": 1, "title": "Learn Flask", "done": True},
+    {"id": 2, "title": "Build CI/CD Pipeline", "done": False},
+]
 
-def test_get_tasks(client):
-    """Test retrieving all tasks"""
-    response = client.get("/tasks")
-    assert response.status_code == 200
-    json_data = response.get_json()
-    assert isinstance(json_data, list)
-    assert len(json_data) >= 1
+@app.route("/")
+def home():
+    return jsonify({"message": "Welcome to Task Manager API"}), 200
 
-def test_add_task(client):
-    """Test adding a new task"""
-    new_task = {"title": "Write Unit Tests"}
-    response = client.post("/tasks", json=new_task)
-    assert response.status_code == 201
-    json_data = response.get_json()
-    assert json_data["title"] == "Write Unit Tests"
-    assert not json_data["done"]
 
-def test_add_task_without_title(client):
-    """Test adding a task without a title"""
-    response = client.post("/tasks", json={})
-    assert response.status_code == 400
-    json_data = response.get_json()
-    assert "error" in json_data
+@app.route("/tasks", methods=["GET"])
+def get_tasks():
+    return jsonify(tasks), 200
+
+
+@app.route("/tasks", methods=["POST"])
+def add_task():
+    data = request.get_json()
+    if not data or "title" not in data:
+        return jsonify({"error": "Title is required"}), 400
+
+    new_task = {
+        "id": len(tasks) + 1,
+        "title": data["title"],
+        "done": False
+    }
+    tasks.append(new_task)
+    return jsonify(new_task), 201
+
+
+if __name__ == "__main__":
+    debug_mode = os.environ.get("FLASK_DEBUG", "0") == "1"
+    app.run(debug=debug_mode)
